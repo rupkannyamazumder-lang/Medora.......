@@ -49,7 +49,7 @@
 
 <div id="knowledge" class="page active">
     <h1>Knowledge Hub: What is PCOS?</h1>
-    [Image of polycystic ovary syndrome hormonal imbalance diagram]
+    
     <div class="card">
         <h3>Understanding the Condition</h3>
         <p>Polycystic Ovary Syndrome (PCOS) is a hormonal disorder common among women of reproductive age. It occurs when the ovaries produce abnormal amounts of androgens (male sex hormones) that are usually present in women in small amounts.</p>
@@ -96,3 +96,115 @@
         <label><input type="checkbox" class="symp"> Severe Acne</label><br>
         <label><input type="checkbox" class="symp"> Sudden Weight Gain</label><br>
         <label><input type="checkbox" class="symp"> Thinning Hair</label><br>
+        <label><input type="checkbox" class="symp"> Pelvic Pain</label><br>
+        <button onclick="checkRisk()" style="margin-top:15px;">Analyze Risk Level</button>
+        <h2 id="riskDisplay" style="text-align:center;"></h2>
+    </div>
+</div>
+
+<div id="lifestyle" class="page">
+    <h1>Yoga & Diet Plan</h1>
+    
+    <div class="card">
+        <h3>Customized Yoga</h3>
+        <ul>
+            <li><strong>Butterfly Pose (Baddha Konasana):</strong> Opens the hips and reduces stress.</li>
+            <li><strong>Cobra Pose (Bhujangasana):</strong> Improves blood circulation to ovaries.</li>
+            <li><strong>Child’s Pose (Balasana):</strong> Calms the nervous system.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Diet Chart</h3>
+        <p>Focus on <strong>Low Glycemic Index (GI)</strong> foods to manage insulin levels.</p>
+        <ul>
+            <li>Eat: Leafy greens, berries, nuts, and lentils.</li>
+            <li>Avoid: Sugary drinks, white bread, and processed snacks.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="assistant" class="page">
+    <h1>AI Assistant & Mood Journal</h1>
+    <div class="card">
+        <h3>AI Helper</h3>
+        <input type="text" id="aiQuery" placeholder="Example: My stomach is paining...">
+        <button onclick="askAI()">Get Advice</button>
+        <p id="aiResponse" style="font-style: italic; margin-top:10px;"></p>
+    </div>
+    <div class="card">
+        <h3>My Mood Journal</h3>
+        <select id="moodSelect">
+            <option>Happy</option>
+            <option>Medium</option>
+            <option>Sad</option>
+        </select>
+        <textarea id="moodNote" placeholder="Add your notes here..."></textarea>
+        <button onclick="saveNote()">Save Entry</button>
+        <p id="savedNote" style="color:var(--med-green);"></p>
+    </div>
+</div>
+
+<div id="reminders" class="page">
+    <h1>Health Reminders</h1>
+    <div class="card">
+        <label><input type="checkbox"> 💧 Drink Water (2L Target)</label><br>
+        <label><input type="checkbox"> 💊 Medicine / Vitamins</label><br>
+        <label><input type="checkbox"> 🧘 30 Mins Daily Exercise</label><br>
+        <label><input type="checkbox"> 🩺 Doctor Checkup (Monthly)</label>
+    </div>
+    <div class="card" style="background-color: var(--deep-green); color: white;">
+        <h3>Survivor's Note</h3>
+        <p>"PCOS does not define you. You are a warrior navigating a complex journey. Every healthy choice you make is a victory. Stay consistent, stay patient, and stay strong!"</p>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function calcBMI() {
+        const h = document.getElementById('pHeight').value / 100;
+        const w = document.getElementById('pWeight').value;
+        const name = document.getElementById('pName').value;
+        if(h > 0 && w > 0) {
+            const bmi = (w / (h * h)).toFixed(1);
+            document.getElementById('bmiResult').innerHTML = `<strong>Hello ${name}!</strong> Your BMI is <b>${bmi}</b>.`;
+        }
+    }
+
+    function predictPeriod() {
+        const start = new Date(document.getElementById('startDate').value);
+        if(!isNaN(start)) {
+            // Standard PCOS cycle prediction approx 32 days
+            start.setDate(start.getDate() + 32);
+            document.getElementById('predictionOutput').innerText = "Predicted Next Period: " + start.toDateString();
+        }
+    }
+
+    function checkRisk() {
+        const count = document.querySelectorAll('.symp:checked').length;
+        const display = document.getElementById('riskDisplay');
+        if(count <= 2) { display.innerHTML = "Risk: <span class='risk-low'>Low</span>"; }
+        else if(count <= 4) { display.innerHTML = "Risk: <span class='risk-med'>Medium</span>"; }
+        else { display.innerHTML = "Risk: <span class='risk-high'>High</span>"; }
+    }
+
+    function askAI() {
+        const query = document.getElementById('aiQuery').value.toLowerCase();
+        const res = document.getElementById('aiResponse');
+        if(query.includes("pain")) { res.innerText = "AI: I'm sorry you're in pain. Try a warm heating pad on your lower abdomen and some ginger tea. If pain is severe, please contact a doctor."; }
+        else if(query.includes("diet")) { res.innerText = "AI: Focus on fiber-rich foods and lean proteins to help stabilize your hormones."; }
+        else { res.innerText = "AI: I am here to help. You can ask me about symptoms, pain management, or lifestyle tips."; }
+    }
+
+    function saveNote() {
+        const mood = document.getElementById('moodSelect').value;
+        document.getElementById('savedNote').innerText = "Success: Your '" + mood + "' mood entry has been logged.";
+    }
+</script>
+
+</body>
+</html>
