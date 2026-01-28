@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medora | PCOS Support</title>
+    <style>
+        :root { --medora-pink: #ff85a2; --soft-bg: #fffcfd; --text: #444; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--soft-bg); color: var(--text); }
+        
+        /* Navigation (Joined for all sections) */
+        nav { background: white; padding: 15px; display: flex; justify-content: center; gap: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav a { text-decoration: none; color: var(--medora-pink); font-weight: bold; cursor: pointer; transition: 0.3s; }
+        nav a:hover { color: #d63384; transform: scale(1.1); }
+
+        /* Page Transitions */
+        .page { display: none; padding: 40px 20px; max-width: 800px; margin: auto; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* UI Cards */
+        .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1.5px solid #eee; border-radius: 10px; font-size: 16px; }
+        button { background: var(--medora-pink); color: white; border: none; padding: 15px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #ff5c8d; }
+        
+        .risk-badge { padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; display: none; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<nav id="main-nav">
+    <a onclick="showPage('home')">Knowledge</a>
+    <a onclick="showPage('intro')">Introduction</a>
+    <a onclick="showPage('tracker')">Tracker</a>
+    <a onclick="showPage('symptoms')">Symptoms</a>
+    <a onclick="showPage('hub')">AI & Hub</a>
+</nav>
+
+<section id="home" class="page active">
+    <h1>Understanding PCOS</h1>
+    <div class="card">
+        <p>Polycystic Ovary Syndrome (PCOS) is a common hormonal disorder affecting 1 in 10 women of reproductive age. It is characterized by irregular periods, excess androgen levels, and often, polycystic ovaries seen on an ultrasound.</p>
+        <p><strong>How it affects you:</strong> Beyond physical symptoms like acne, weight gain, and thinning hair, PCOS can lead to insulin resistance and long-term metabolic risks. Patients often face fatigue and mood fluctuations, making daily management essential.</p>
+    </div>
+</section>
+
+<section id="intro" class="page">
+    <h1>Tell Us About You</h1>
+    <div class="card">
+        <input type="text" id="userName" placeholder="Patient Name">
+        <input type="number" id="userAge" placeholder="Age">
+        <input type="text" id="userWork" placeholder="Work/Occupation">
+        <input type="number" id="userWeight" placeholder="Weight (kg)">
+        <input type="number" id="userHeight" placeholder="Height (cm)">
+        <button onclick="saveProfile()">Confirm Details</button>
+        <div id="profileSummary" style="margin-top:20px;"></div>
+    </div>
+</section>
+
+<section id="tracker" class="page">
+    <h1>Period Tracker</h1>
+    <div class="card">
+        <label>Start Date of Last Period:</label>
+        <input type="date" id="start">
+        <label>End Date:</label>
+        <input type="date" id="end">
+        <label>Blood Flow Type:</label>
+        <select id="flow">
+            <option>Spotting</option>
+            <option>Light</option>
+            <option>Medium</option>
+            <option>Heavy / Black Flow</option>
+        </select>
+        <button onclick="predictNext()">Predict Next Period</button>
+        <h3 id="resultDate" style="color:var(--medora-pink); text-align:center;"></h3>
+    </div>
+</section>
+
+<section id="symptoms" class="page">
+    <h1>Symptom Checker</h1>
+    <div class="card" id="symptomContainer">
+        <label><input type="checkbox" class="risk-check"> Irregular Periods</label><br>
+        <label><input type="checkbox" class="risk-check"> Severe Acne</label><br>
+        <label><input type="checkbox" class="risk-check"> Rapid Weight Gain</label><br>
+        <label><input type="checkbox" class="risk-check"> Excess Facial Hair</label><br>
+        <label><input type="checkbox" class="risk-check"> Thinning Hair</label><br>
+        <label><input type="checkbox" class="risk-check"> Pelvic Pain</label><br>
+        <label><input type="checkbox" class="risk-check"> Sleep Apnea</label><br>
+        <label><input type="checkbox" class="risk-check"> Darkened Skin Patches</label><br>
+        <label><input type="checkbox" class="risk-check"> Fatigue</label><br>
+        <label><input type="checkbox" class="risk-check"> Mood Swings</label><br>
+        <button onclick="calculateRisk()" style="margin-top:20px;">Check Risk Level</button>
+        <div id="riskLevel" class="risk-badge"></div>
+    </div>
+</section>
+
+<section id="hub" class="page">
+    <h1>Medora Assistant & Hub</h1>
+    <div class="card">
+        <h3>AI Companion</h3>
+        <p>I am here for you. How are you feeling today?</p>
+        <button onclick="aiReply('sad')">I feel sad</button>
+        <button onclick="aiReply('distract')" style="margin-top:10px; background:#6c757d;">I need a distraction</button>
+        <p id="aiOutput" style="font-style: italic; margin-top:15px;"></p>
+    </div>
+    <div class="card">
+        <h3>Daily Reminders</h3>
+        <label><input type="checkbox"> 💧 Water (8 Glasses)</label><br>
+        <label><input type="checkbox"> 💊 Medicine Reminder</label><br>
+        <label><input type="checkbox"> 🩺 Doctor Checkup</label><br>
+        <label><input type="checkbox"> 🧘 Exercise/Yoga</label>
+    </div>
+    <div class="card">
+        <h3>Handling Notes</h3>
+        <textarea id="complicationNote" rows="4" placeholder="Describe any complications or feelings here..."></textarea>
+        <button onclick="alert('Note Saved!')">Save Note</button>
+    </div>
+</section>
+
+<script>
+    // Navigation Control
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // Introduction Logic
+    function saveProfile() {
+        const name = document.getElementById('userName').value;
+        const weight = document.getElementById('userWeight').value;
+        const height = document.getElementById('userHeight').value / 100;
+        const bmi = (weight / (height * height)).toFixed(1);
+        document.getElementById('profileSummary').innerHTML = `<h3>Hello, ${name}!</h3><p>Your BMI is <strong>${bmi}</strong>. We've customized your dashboard.</p>`;
+    }
+
+    // Prediction Logic
+    function predictNext() {
+        let dateVal = document.getElementById('start').value;
+        if(!dateVal) return alert("Please pick a date");
+        let next = new Date(dateVal);
+        next.setDate(next.getDate() + 28);
+        document.getElementById('resultDate').innerText = "Next predicted period: " + next.toDateString();
+    }
+
+    // Risk Level Logic
+    function calculateRisk() {
+        const count = document.querySelectorAll('.risk-check:checked').length;
+        const badge = document.getElementById('riskLevel');
+        badge.style.display = 'block';
+        
+        if (count <= 3) {
+            badge.innerText = "Risk Level: LOW";
+            badge.style.background = "#d1e7dd"; badge.style.color = "#0f5132";
+        } else if (count === 4) {
+            badge.innerText = "Risk Level: MEDIUM";
+            badge.style.background = "#fff3cd"; badge.style.color = "#664d03";
+        } else {
+            badge.innerText = "Risk Level: HIGH";
+            badge.style.background = "#f8d7da"; badge.style.color = "#842029";
+        }
+    }
+
+    // AI Chatbot Logic
+    function aiReply(mood) {
+        const out = document.getElementById('aiOutput');
+        if(mood === 'sad') {
+            out.innerText = "🤖 Medora AI: I'm sending you a big virtual hug. You are doing so well handling your health journey. Take things one step at a time.";
+        } else {
+            out.innerText = "🤖 Medora AI: Let's play a game! Did you know stress-management is key for PCOS? Take 3 deep breaths with me right now.";
+        }
+    }
+</script>
+
+</body>
+</html>
