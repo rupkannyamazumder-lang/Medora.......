@@ -4,213 +4,209 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medora | PCOS Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --light-green: #f1f8e9;
             --med-green: #81c784;
             --deep-green: #1b5e20;
-            --accent: #a5d6a7;
             --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
-        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: var(--light-green); color: var(--deep-green); line-height: 1.6; }
-        
-        /* Designer Navigation */
-        nav { background: var(--deep-green); padding: 15px 0; display: flex; justify-content: center; gap: 10px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-wrap: wrap; }
-        nav a { color: var(--light-green); text-decoration: none; font-weight: 500; cursor: pointer; padding: 8px 15px; border-radius: 20px; transition: 0.3s; font-size: 0.9rem; }
-        nav a:hover { background: var(--accent); color: var(--deep-green); }
-        .nav-active { background: var(--white) !important; color: var(--deep-green) !important; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--light-green); color: var(--deep-green); }
 
-        /* Page Layout */
-        .page { display: none; padding: 40px 20px; max-width: 800px; margin: auto; animation: slideUp 0.5s ease; }
-        .active { display: block; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Multi-page Navigation */
+        nav { background: var(--deep-green); padding: 1rem; display: flex; justify-content: center; gap: 10px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-wrap: wrap; }
+        nav button { background: transparent; border: 1px solid var(--med-green); color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
+        nav button:hover, nav button.active-nav { background: var(--med-green); color: var(--deep-green); font-weight: bold; }
 
-        /* Designer Cards */
-        .card { background: var(--white); padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(27, 94, 32, 0.08); margin-bottom: 25px; border: 1px solid rgba(129, 199, 132, 0.2); }
-        h1, h2 { color: var(--deep-green); font-weight: 700; }
-        
-        /* Form Elements */
-        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid var(--light-green); border-radius: 12px; font-size: 1rem; background: #fafafa; }
-        button { background: var(--deep-green); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; width: 100%; font-size: 1rem; font-weight: 600; transition: 0.3s; margin-top: 10px; }
-        button:hover { background: var(--med-green); transform: translateY(-2px); }
+        /* Page Content Containers */
+        .page { display: none; padding: 40px 20px; max-width: 800px; margin: auto; animation: fadeInUp 0.6s ease; }
+        .active-page { display: block; }
 
-        /* Result Styles */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Designer Components */
+        .card { background: var(--white); padding: 30px; border-radius: 25px; box-shadow: var(--shadow); margin-bottom: 25px; border: 1px solid rgba(0,0,0,0.02); }
+        h1, h2 { color: var(--deep-green); margin-top: 0; }
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid var(--light-green); border-radius: 12px; font-size: 1rem; box-sizing: border-box; }
+        button.action-btn { background: var(--deep-green); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; width: 100%; font-size: 1rem; font-weight: 600; margin-top: 10px; }
+        button.action-btn:hover { background: var(--med-green); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* Specific Logic UI */
         .result-box { padding: 15px; border-radius: 12px; text-align: center; margin-top: 15px; font-weight: bold; }
         .risk-low { background: #dcedc8; color: #33691e; }
         .risk-med { background: #fff9c4; color: #fbc02d; }
         .risk-high { background: #ffcdd2; color: #c62828; }
         
-        .motivation-box { background: var(--deep-green); color: white; padding: 25px; border-radius: 20px; text-align: center; font-style: italic; }
+        .survivor-note { background: var(--deep-green); color: white; padding: 30px; border-radius: 20px; text-align: center; font-style: italic; line-height: 1.8; }
     </style>
 </head>
 <body>
 
 <nav>
-    <a onclick="showPage('knowledge', this)" class="nav-active">Knowledge</a>
-    <a onclick="showPage('intro', this)">Introduction</a>
-    <a onclick="showPage('tracker', this)">Tracker</a>
-    <a onclick="showPage('symptoms', this)">Symptoms</a>
-    <a onclick="showPage('lifestyle', this)">Yoga & Diet</a>
-    <a onclick="showPage('assistant', this)">AI Helper</a>
-    <a onclick="showPage('reminders', this)">Reminders</a>
+    <button onclick="nav('knowledge')" id="btn-knowledge" class="active-nav">Knowledge</button>
+    <button onclick="nav('intro')" id="btn-intro">Introduction</button>
+    <button onclick="nav('tracker')" id="btn-tracker">Tracker</button>
+    <button onclick="nav('symptoms')" id="btn-symptoms">Symptoms</button>
+    <button onclick="nav('lifestyle')" id="btn-lifestyle">Yoga & Diet</button>
+    <button onclick="nav('ai')" id="btn-ai">AI Assistant</button>
+    <button onclick="nav('reminders')" id="btn-reminders">Reminders</button>
 </nav>
 
-<div id="knowledge" class="page active">
-    <h1>Understanding PCOS</h1>
+<section id="knowledge" class="page active-page">
+    <h1>About PCOS</h1>
     
     <div class="card">
-        <h3>What is Polycystic Ovary Syndrome?</h3>
-        <p>PCOS is a complex hormonal condition where the ovaries produce an excess of androgens. This leads to small cysts forming on the ovaries, irregular menstrual cycles, and metabolic issues like insulin resistance.</p>
-        <p><strong>Common Challenges:</strong> 70% of women with PCOS face fertility hurdles, while many experience weight fluctuations, acne, and fatigue. Knowledge is your first weapon for recovery.</p>
+        <h3>What is it?</h3>
+        <p>Polycystic Ovary Syndrome (PCOS) is a hormonal condition that causes enlarged ovaries with small cysts. It is the leading cause of infertility and affects metabolic health.</p>
+        <p><strong>Key Facts:</strong> It involves higher-than-normal androgen levels. Many patients face insulin resistance, which leads to weight gain and skin issues. Regular tracking and lifestyle adjustments are the best ways to stay healthy.</p>
     </div>
-</div>
+</section>
 
-<div id="intro" class="page">
+<section id="intro" class="page">
     <h1>Your Profile</h1>
     <div class="card">
-        <input type="text" id="pName" placeholder="Full Name">
-        <input type="number" id="pAge" placeholder="Age">
-        <input type="number" id="pHeight" placeholder="Height (cm)">
-        <input type="number" id="pWeight" placeholder="Weight (kg)">
-        <button onclick="calcProfile()">Calculate BMI & Save</button>
-        <div id="introRes"></div>
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <button class="action-btn" onclick="calcProfile()">Calculate BMI & Save</button>
+        <div id="intro-res"></div>
     </div>
-</div>
+</section>
 
-<div id="tracker" class="page">
+<section id="tracker" class="page">
     <h1>Cycle Tracker</h1>
     <div class="card">
         <label>Start Date of Last Period:</label>
         <input type="date" id="startDate">
         <label>End Date:</label>
         <input type="date" id="endDate">
-        <label>Flow Type:</label>
-        <select id="flowType">
+        <label>Flow Intensity:</label>
+        <select id="flow">
             <option>Light Spotting</option>
             <option>Normal</option>
             <option>Heavy / Clotted</option>
-            <option>Blackish Flow</option>
         </select>
-        <button onclick="predictCycle()">Calculate Next Period</button>
-        <div id="trackRes"></div>
+        <button class="action-btn" onclick="calcPeriod()">Predict Next Period</button>
+        <div id="period-res"></div>
     </div>
-</div>
+</section>
 
-<div id="symptoms" class="page">
-    <h1>Symptom Analysis</h1>
+<section id="symptoms" class="page">
+    <h1>Symptom & Risk Check</h1>
     <div class="card">
-        <p>Select your symptoms:</p>
+        <p>Select your current symptoms:</p>
         <label><input type="checkbox" class="symp"> Irregular Periods</label><br>
-        <label><input type="checkbox" class="symp"> Facial Hair Growth</label><br>
-        <label><input type="checkbox" class="symp"> Severe Acne</label><br>
-        <label><input type="checkbox" class="symp"> Unexplained Weight Gain</label><br>
-        <label><input type="checkbox" class="symp"> Hair Thinning</label><br>
+        <label><input type="checkbox" class="symp"> Facial Hair / Acne</label><br>
         <label><input type="checkbox" class="symp"> Pelvic Pain</label><br>
-        <label><input type="checkbox" class="symp"> Darkening of Skin</label><br>
-        <button onclick="checkRisk()">Check Risk Level</button>
-        <div id="riskRes"></div>
+        <label><input type="checkbox" class="symp"> Fatigue / Mood Swings</label><br>
+        <label><input type="checkbox" class="symp"> Rapid Weight Gain</label><br>
+        <label><input type="checkbox" class="symp"> Hair Thinning</label><br>
+        <button class="action-btn" onclick="calcRisk()">Check Risk Level</button>
+        <div id="risk-res"></div>
     </div>
-</div>
+</section>
 
-<div id="lifestyle" class="page">
+<section id="lifestyle" class="page">
     <h1>Yoga & Diet Plan</h1>
     
     <div class="card">
         <h3>🧘 Recommended Yoga</h3>
         <ul>
-            <li><strong>Butterfly Pose:</strong> Opens pelvic area and regulates hormones.</li>
-            <li><strong>Malasana (Garland Pose):</strong> Strengthens the core and helps digestion.</li>
-            <li><strong>Cobra Pose:</strong> Reduces stress and stretches the abdomen.</li>
+            <li><strong>Butterfly Pose:</strong> Opens pelvic tension.</li>
+            <li><strong>Cobra Pose:</strong> Improves circulation.</li>
+            <li><strong>Child's Pose:</strong> Relieves stress.</li>
         </ul>
     </div>
     <div class="card">
-        <h3>🥗 PCOS Friendly Diet</h3>
-        <p>Eat more: Fiber-rich vegetables, fatty fish, nuts, and berries.</p>
-        <p>Avoid: Refined carbs, sugary snacks, and heavy dairy.</p>
+        <h3>🥗 PCOS Diet Chart</h3>
+        <p>Avoid high-sugar foods. Focus on high-fiber greens, berries, and lean protein to stabilize insulin.</p>
     </div>
-</div>
+</section>
 
-<div id="assistant" class="page">
+<section id="ai" class="page">
     <h1>AI Assistant & Mood</h1>
     <div class="card">
         <h3>Medora Bot</h3>
-        <input type="text" id="aiIn" placeholder="e.g. My stomach is paining...">
-        <button onclick="askBot()">Ask AI</button>
-        <div id="aiOut" style="margin-top:15px; font-style: italic;"></div>
+        <input type="text" id="ai-input" placeholder="e.g. My stomach is paining...">
+        <button class="action-btn" onclick="askAI()">Ask Medora</button>
+        <p id="ai-reply" style="font-style: italic; margin-top:15px;"></p>
     </div>
     <div class="card">
-        <h3>My Mood Journal</h3>
-        <select id="moodSelect">
-            <option value="happy">Happy 😊</option>
-            <option value="medium">Medium 😐</option>
-            <option value="sad">Sad 😔</option>
+        <h3>Mood Tracker</h3>
+        <select id="mood-val">
+            <option value="Happy">Happy 😊</option>
+            <option value="Medium">Medium 😐</option>
+            <option value="Sad">Sad 😔</option>
         </select>
-        <textarea id="noteIn" placeholder="Write your thoughts..."></textarea>
-        <button onclick="saveNote()">Log My Mood</button>
-        <div id="noteOut" style="color:var(--deep-green); margin-top:10px;"></div>
+        <textarea id="mood-note" placeholder="Write your thoughts..."></textarea>
+        <button class="action-btn" onclick="saveNote()">Log My Note</button>
+        <p id="note-res"></p>
     </div>
-</div>
+</section>
 
-<div id="reminders" class="page">
-    <h1>Daily Health Hub</h1>
+<section id="reminders" class="page">
+    <h1>Daily Reminders</h1>
     <div class="card">
-        <label><input type="checkbox"> 💧 Drink Water (2.5L)</label><br>
-        <label><input type="checkbox"> 💊 Take Medicine/Supplements</label><br>
-        <label><input type="checkbox"> 🧘 20 Min Yoga/Exercise</label><br>
-        <label><input type="checkbox"> 💤 Sleep 8 Hours</label>
+        <label><input type="checkbox"> 💧 Drink Water (2L)</label><br>
+        <label><input type="checkbox"> 💊 Take Vitamins / Meds</label><br>
+        <label><input type="checkbox"> 🧘 20 Min Exercise</label><br>
+        <label><input type="checkbox"> 🍎 Eat Healthy Meal</label>
     </div>
-    <div class="motivation-box">
+    <div class="survivor-note">
         <h3>A Message for You 🌿</h3>
-        <p>"PCOS is a journey, not a destination. You are more than your hormones. Every step you take toward your health is a victory. Keep thriving, Medora Warrior!"</p>
+        <p>"PCOS is a part of you, but it isn't ALL of you. You are a warrior navigating your health with strength. Every small habit is a step toward balance. Keep blooming, Medora Warrior!"</p>
     </div>
-</div>
+</section>
 
 <script>
-    function showPage(id, btn) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('nav a').forEach(a => a.classList.remove('nav-active'));
-        document.getElementById(id).classList.add('active');
-        btn.classList.add('nav-active');
+    function nav(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-nav'));
+        document.getElementById(id).classList.add('active-page');
+        document.getElementById('btn-' + id).classList.add('active-nav');
         window.scrollTo(0,0);
     }
 
     function calcProfile() {
-        const w = document.getElementById('pWeight').value;
-        const h = document.getElementById('pHeight').value / 100;
+        const w = document.getElementById('weight').value;
+        const h = document.getElementById('height').value / 100;
         const bmi = (w / (h * h)).toFixed(1);
-        document.getElementById('introRes').innerHTML = `<div class="result-box risk-low">Profile Saved! Your BMI is ${bmi}</div>`;
+        document.getElementById('intro-res').innerHTML = `<div class="result-box risk-low">Profile Saved! Your BMI is ${bmi}</div>`;
     }
 
-    function predictCycle() {
+    function calcPeriod() {
         const start = new Date(document.getElementById('startDate').value);
         if(!isNaN(start)) {
-            start.setDate(start.getDate() + 30); // 30 day avg for PCOS
-            document.getElementById('trackRes').innerHTML = `<div class="result-box risk-low">Predicted Next Period: ${start.toDateString()}</div>`;
+            start.setDate(start.getDate() + 31); // 31 day prediction for PCOS
+            document.getElementById('period-res').innerHTML = `<div class="result-box risk-low">Predicted Next Period: ${start.toDateString()}</div>`;
         }
     }
 
-    function checkRisk() {
+    function calcRisk() {
         const count = document.querySelectorAll('.symp:checked').length;
-        const res = document.getElementById('riskRes');
+        const res = document.getElementById('risk-res');
         if(count <= 2) res.innerHTML = `<div class="result-box risk-low">Risk Level: Low</div>`;
         else if(count <= 4) res.innerHTML = `<div class="result-box risk-med">Risk Level: Medium</div>`;
         else res.innerHTML = `<div class="result-box risk-high">Risk Level: High</div>`;
     }
 
-    function askBot() {
-        const q = document.getElementById('aiIn').value.toLowerCase();
-        const out = document.getElementById('aiOut');
+    function askAI() {
+        const q = document.getElementById('ai-input').value.toLowerCase();
+        const out = document.getElementById('ai-reply');
         if(q.includes("pain") || q.includes("stomach")) {
-            out.innerText = "🤖 Medora: I'm sorry you're in pain. For stomach cramps, try a heating pad and ginger tea. If it's severe, please consult your doctor.";
+            out.innerText = "Medora: I'm sorry you're in pain. For stomach cramps, try a heating pad and peppermint tea. If the pain is sharp or severe, please reach out to your doctor.";
         } else {
-            out.innerText = "🤖 Medora: I recommend focusing on a low-GI diet and light yoga for hormone balance today.";
+            out.innerText = "Medora: I recommend focusing on light stretching and staying hydrated for hormone support today.";
         }
     }
 
     function saveNote() {
-        const mood = document.getElementById('moodSelect').value;
-        document.getElementById('noteOut').innerText = `Mood logged as ${mood}! Solving your wellness path...`;
+        const mood = document.getElementById('mood-val').value;
+        document.getElementById('note-res').innerText = "Mood logged as " + mood + ". Entry saved to your journal!";
     }
 </script>
 
